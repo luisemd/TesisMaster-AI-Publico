@@ -1,0 +1,37 @@
+name: tesismaster-cassandra-lab
+
+x-cassandra: &cassandra
+  image: cassandra:5.0.9
+  environment:
+    CASSANDRA_CLUSTER_NAME: TesisMasterLab
+    CASSANDRA_DC: datacenter1
+    CASSANDRA_RACK: rack1
+    CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+    CASSANDRA_SEEDS: nodo1
+    MAX_HEAP_SIZE: 768M
+    HEAP_NEWSIZE: 128M
+  healthcheck:
+    test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local;' >/dev/null"]
+    interval: 10s
+    timeout: 8s
+    retries: 30
+    start_period: 45s
+
+services:
+  nodo1:
+    <<: *cassandra
+    volumes:
+      - datos1:/var/lib/cassandra
+      - .:/entrega:ro
+
+  nodo2:
+    <<: *cassandra
+    depends_on:
+      nodo1:
+        condition: service_healthy
+    volumes:
+      - datos2:/var/lib/cassandra
+
+volumes:
+  datos1:
+  datos2:

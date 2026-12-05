@@ -1,0 +1,3 @@
+-- Ejecutar desde psql con acceso a una BD existente:
+-- CREATE DATABASE tesismaster_ai; (opcional, crear antes de conectar)
+-- El esquema se crea en 2. Tablas.sql

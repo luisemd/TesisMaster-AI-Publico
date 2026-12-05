@@ -1,0 +1,445 @@
+--------------------------------------------------------
+--  File created - Tuesday-December-01-2026   
+--------------------------------------------------------
+--------------------------------------------------------
+--  DDL for Table AVANCES
+--------------------------------------------------------
+
+  CREATE TABLE "AVANCES" 
+   (	"ID" CHAR(24 BYTE), 
+	"TESIS_ID" CHAR(24 BYTE), 
+	"ETAPA_ID" CHAR(24 BYTE), 
+	"NUMERO_VERSION" NUMBER(5,0), 
+	"DESCRIPCION" CLOB, 
+	"ARCHIVO_URL" VARCHAR2(1000 BYTE), 
+	"FECHA_ENTREGA" TIMESTAMP (6) WITH TIME ZONE, 
+	"ESTADO" VARCHAR2(50 BYTE)
+   ) ;
+  GRANT DELETE ON "AVANCES" TO "TM_ADMIN";
+  GRANT INSERT ON "AVANCES" TO "TM_ADMIN";
+  GRANT SELECT ON "AVANCES" TO "TM_ADMIN";
+  GRANT UPDATE ON "AVANCES" TO "TM_ADMIN";
+  GRANT DELETE ON "AVANCES" TO "TM_OPERADOR";
+  GRANT INSERT ON "AVANCES" TO "TM_OPERADOR";
+  GRANT SELECT ON "AVANCES" TO "TM_OPERADOR";
+  GRANT UPDATE ON "AVANCES" TO "TM_OPERADOR";
+  GRANT SELECT ON "AVANCES" TO "TM_CONSULTA";
+--------------------------------------------------------
+--  DDL for Table REFERENCIAS
+--------------------------------------------------------
+
+  CREATE TABLE "REFERENCIAS" 
+   (	"ID" CHAR(24 BYTE), 
+	"TESIS_ID" CHAR(24 BYTE), 
+	"TIPO_FUENTE" VARCHAR2(80 BYTE), 
+	"AUTORES" CLOB, 
+	"TITULO" VARCHAR2(1000 BYTE), 
+	"ANIO" NUMBER(4,0), 
+	"PUBLICACION" VARCHAR2(1000 BYTE), 
+	"DOI" VARCHAR2(500 BYTE), 
+	"URL" VARCHAR2(2000 BYTE), 
+	"METADATOS" CLOB, 
+	"REFERENCIA_APA" CLOB
+   ) ;
+  GRANT DELETE ON "REFERENCIAS" TO "TM_ADMIN";
+  GRANT INSERT ON "REFERENCIAS" TO "TM_ADMIN";
+  GRANT SELECT ON "REFERENCIAS" TO "TM_ADMIN";
+  GRANT UPDATE ON "REFERENCIAS" TO "TM_ADMIN";
+  GRANT DELETE ON "REFERENCIAS" TO "TM_OPERADOR";
+  GRANT INSERT ON "REFERENCIAS" TO "TM_OPERADOR";
+  GRANT SELECT ON "REFERENCIAS" TO "TM_OPERADOR";
+  GRANT UPDATE ON "REFERENCIAS" TO "TM_OPERADOR";
+  GRANT SELECT ON "REFERENCIAS" TO "TM_CONSULTA";
+--------------------------------------------------------
+--  DDL for Table REUNIONES
+--------------------------------------------------------
+
+  CREATE TABLE "REUNIONES" 
+   (	"ID" CHAR(24 BYTE), 
+	"TESIS_ID" CHAR(24 BYTE), 
+	"ASESOR_ID" CHAR(24 BYTE), 
+	"FECHA_HORA" TIMESTAMP (6) WITH TIME ZONE, 
+	"MODALIDAD" VARCHAR2(50 BYTE), 
+	"ESTADO" VARCHAR2(50 BYTE), 
+	"TEMAS" CLOB, 
+	"ACUERDOS" CLOB
+   ) ;
+  GRANT DELETE ON "REUNIONES" TO "TM_ADMIN";
+  GRANT INSERT ON "REUNIONES" TO "TM_ADMIN";
+  GRANT SELECT ON "REUNIONES" TO "TM_ADMIN";
+  GRANT UPDATE ON "REUNIONES" TO "TM_ADMIN";
+  GRANT DELETE ON "REUNIONES" TO "TM_OPERADOR";
+  GRANT INSERT ON "REUNIONES" TO "TM_OPERADOR";
+  GRANT SELECT ON "REUNIONES" TO "TM_OPERADOR";
+  GRANT UPDATE ON "REUNIONES" TO "TM_OPERADOR";
+  GRANT SELECT ON "REUNIONES" TO "TM_CONSULTA";
+--------------------------------------------------------
+--  DDL for Table REVISIONES
+--------------------------------------------------------
+
+  CREATE TABLE "REVISIONES" 
+   (	"ID" CHAR(24 BYTE), 
+	"AVANCE_ID" CHAR(24 BYTE), 
+	"ASESOR_ID" CHAR(24 BYTE), 
+	"COMENTARIOS" CLOB, 
+	"CALIFICACION" NUMBER(5,2), 
+	"ESTADO" VARCHAR2(50 BYTE), 
+	"FECHA_REVISION" TIMESTAMP (6) WITH TIME ZONE, 
+	"OBSERVACIONES" CLOB, 
+	"DECISION" VARCHAR2(100 BYTE)
+   ) ;
+  GRANT DELETE ON "REVISIONES" TO "TM_ADMIN";
+  GRANT INSERT ON "REVISIONES" TO "TM_ADMIN";
+  GRANT SELECT ON "REVISIONES" TO "TM_ADMIN";
+  GRANT UPDATE ON "REVISIONES" TO "TM_ADMIN";
+  GRANT DELETE ON "REVISIONES" TO "TM_OPERADOR";
+  GRANT INSERT ON "REVISIONES" TO "TM_OPERADOR";
+  GRANT SELECT ON "REVISIONES" TO "TM_OPERADOR";
+  GRANT UPDATE ON "REVISIONES" TO "TM_OPERADOR";
+  GRANT SELECT ON "REVISIONES" TO "TM_CONSULTA";
+--------------------------------------------------------
+--  DDL for Table TESIS
+--------------------------------------------------------
+
+  CREATE TABLE "TESIS" 
+   (	"ID" CHAR(24 BYTE), 
+	"TESISTA_ID" CHAR(24 BYTE), 
+	"ASESOR_ID" CHAR(24 BYTE), 
+	"TITULO" VARCHAR2(500 BYTE), 
+	"DESCRIPCION" CLOB, 
+	"LINEA_INVESTIGACION" VARCHAR2(250 BYTE), 
+	"NIVEL_ACADEMICO" VARCHAR2(100 BYTE), 
+	"ESTADO" VARCHAR2(50 BYTE), 
+	"ETAPA_ACTUAL" NUMBER(3,0), 
+	"ETAPAS" CLOB, 
+	"FECHA_INICIO" TIMESTAMP (6) WITH TIME ZONE, 
+	"FECHA_FINALIZACION" TIMESTAMP (6) WITH TIME ZONE
+   ) ;
+  GRANT DELETE ON "TESIS" TO "TM_ADMIN";
+  GRANT INSERT ON "TESIS" TO "TM_ADMIN";
+  GRANT SELECT ON "TESIS" TO "TM_ADMIN";
+  GRANT UPDATE ON "TESIS" TO "TM_ADMIN";
+  GRANT DELETE ON "TESIS" TO "TM_OPERADOR";
+  GRANT INSERT ON "TESIS" TO "TM_OPERADOR";
+  GRANT SELECT ON "TESIS" TO "TM_OPERADOR";
+  GRANT UPDATE ON "TESIS" TO "TM_OPERADOR";
+  GRANT SELECT ON "TESIS" TO "TM_CONSULTA";
+--------------------------------------------------------
+--  DDL for Table UNIVERSIDADES
+--------------------------------------------------------
+
+  CREATE TABLE "UNIVERSIDADES" 
+   (	"UNIVERSIDAD_ID" NUMBER(2,0), 
+	"NOMBRE" VARCHAR2(150 BYTE), 
+	"SIGLA" VARCHAR2(15 BYTE), 
+	"PAIS" VARCHAR2(50 BYTE) DEFAULT 'Peru'
+   ) ;
+  GRANT DELETE ON "UNIVERSIDADES" TO "TM_ADMIN";
+  GRANT INSERT ON "UNIVERSIDADES" TO "TM_ADMIN";
+  GRANT SELECT ON "UNIVERSIDADES" TO "TM_ADMIN";
+  GRANT UPDATE ON "UNIVERSIDADES" TO "TM_ADMIN";
+  GRANT SELECT ON "UNIVERSIDADES" TO "TM_OPERADOR";
+  GRANT SELECT ON "UNIVERSIDADES" TO "TM_CONSULTA";
+--------------------------------------------------------
+--  DDL for Table USUARIOS
+--------------------------------------------------------
+
+  CREATE TABLE "USUARIOS" 
+   (	"ID" CHAR(24 BYTE), 
+	"NOMBRES" VARCHAR2(120 BYTE), 
+	"APELLIDOS" VARCHAR2(120 BYTE), 
+	"CORREO" VARCHAR2(200 BYTE), 
+	"ROL" VARCHAR2(30 BYTE), 
+	"UNIVERSIDAD" VARCHAR2(150 BYTE), 
+	"UNIVERSIDAD_ID" NUMBER(2,0), 
+	"FECHA_REGISTRO" TIMESTAMP (6) WITH TIME ZONE, 
+	"PASSWORD_HASH" VARCHAR2(500 BYTE), 
+	"ACTIVO" VARCHAR2(5 BYTE)
+   ) ;
+  GRANT DELETE ON "USUARIOS" TO "TM_ADMIN";
+  GRANT INSERT ON "USUARIOS" TO "TM_ADMIN";
+  GRANT SELECT ON "USUARIOS" TO "TM_ADMIN";
+  GRANT UPDATE ON "USUARIOS" TO "TM_ADMIN";
+  GRANT DELETE ON "USUARIOS" TO "TM_OPERADOR";
+  GRANT INSERT ON "USUARIOS" TO "TM_OPERADOR";
+  GRANT SELECT ON "USUARIOS" TO "TM_OPERADOR";
+  GRANT UPDATE ON "USUARIOS" TO "TM_OPERADOR";
+  GRANT SELECT ON "USUARIOS" TO "TM_CONSULTA";
+--------------------------------------------------------
+--  DDL for View V_TESIS_UC
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE EDITIONABLE VIEW "V_TESIS_UC" ("ID", "TESISTA_ID", "ASESOR_ID", "TITULO", "DESCRIPCION", "LINEA_INVESTIGACION", "NIVEL_ACADEMICO", "ESTADO", "ETAPA_ACTUAL", "ETAPAS", "FECHA_INICIO", "FECHA_FINALIZACION") AS 
+  SELECT t."ID",t."TESISTA_ID",t."ASESOR_ID",t."TITULO",t."DESCRIPCION",t."LINEA_INVESTIGACION",t."NIVEL_ACADEMICO",t."ESTADO",t."ETAPA_ACTUAL",t."ETAPAS",t."FECHA_INICIO",t."FECHA_FINALIZACION"
+FROM TESIS t
+JOIN USUARIOS u ON t.TESISTA_ID = u.ID
+WHERE u.UNIVERSIDAD_ID = 5
+;
+--------------------------------------------------------
+--  DDL for View V_TESIS_UCSUR
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE EDITIONABLE VIEW "V_TESIS_UCSUR" ("ID", "TESISTA_ID", "ASESOR_ID", "TITULO", "DESCRIPCION", "LINEA_INVESTIGACION", "NIVEL_ACADEMICO", "ESTADO", "ETAPA_ACTUAL", "ETAPAS", "FECHA_INICIO", "FECHA_FINALIZACION") AS 
+  SELECT t."ID",t."TESISTA_ID",t."ASESOR_ID",t."TITULO",t."DESCRIPCION",t."LINEA_INVESTIGACION",t."NIVEL_ACADEMICO",t."ESTADO",t."ETAPA_ACTUAL",t."ETAPAS",t."FECHA_INICIO",t."FECHA_FINALIZACION"
+FROM TESIS t
+JOIN USUARIOS u ON t.TESISTA_ID = u.ID
+WHERE u.UNIVERSIDAD_ID = 4
+;
+--------------------------------------------------------
+--  DDL for View V_TESIS_UCV
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE EDITIONABLE VIEW "V_TESIS_UCV" ("ID", "TESISTA_ID", "ASESOR_ID", "TITULO", "DESCRIPCION", "LINEA_INVESTIGACION", "NIVEL_ACADEMICO", "ESTADO", "ETAPA_ACTUAL", "ETAPAS", "FECHA_INICIO", "FECHA_FINALIZACION") AS 
+  SELECT t."ID",t."TESISTA_ID",t."ASESOR_ID",t."TITULO",t."DESCRIPCION",t."LINEA_INVESTIGACION",t."NIVEL_ACADEMICO",t."ESTADO",t."ETAPA_ACTUAL",t."ETAPAS",t."FECHA_INICIO",t."FECHA_FINALIZACION"
+FROM TESIS t
+JOIN USUARIOS u ON t.TESISTA_ID = u.ID
+WHERE u.UNIVERSIDAD_ID = 2
+;
+--------------------------------------------------------
+--  DDL for View V_TESIS_UPN
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE EDITIONABLE VIEW "V_TESIS_UPN" ("ID", "TESISTA_ID", "ASESOR_ID", "TITULO", "DESCRIPCION", "LINEA_INVESTIGACION", "NIVEL_ACADEMICO", "ESTADO", "ETAPA_ACTUAL", "ETAPAS", "FECHA_INICIO", "FECHA_FINALIZACION") AS 
+  SELECT t."ID",t."TESISTA_ID",t."ASESOR_ID",t."TITULO",t."DESCRIPCION",t."LINEA_INVESTIGACION",t."NIVEL_ACADEMICO",t."ESTADO",t."ETAPA_ACTUAL",t."ETAPAS",t."FECHA_INICIO",t."FECHA_FINALIZACION"
+FROM TESIS t
+JOIN USUARIOS u ON t.TESISTA_ID = u.ID
+WHERE u.UNIVERSIDAD_ID = 3
+;
+--------------------------------------------------------
+--  DDL for View V_TESIS_UTP
+--------------------------------------------------------
+
+  CREATE OR REPLACE FORCE EDITIONABLE VIEW "V_TESIS_UTP" ("ID", "TESISTA_ID", "ASESOR_ID", "TITULO", "DESCRIPCION", "LINEA_INVESTIGACION", "NIVEL_ACADEMICO", "ESTADO", "ETAPA_ACTUAL", "ETAPAS", "FECHA_INICIO", "FECHA_FINALIZACION") AS 
+  SELECT t."ID",t."TESISTA_ID",t."ASESOR_ID",t."TITULO",t."DESCRIPCION",t."LINEA_INVESTIGACION",t."NIVEL_ACADEMICO",t."ESTADO",t."ETAPA_ACTUAL",t."ETAPAS",t."FECHA_INICIO",t."FECHA_FINALIZACION"
+FROM TESIS t
+JOIN USUARIOS u ON t.TESISTA_ID = u.ID
+WHERE u.UNIVERSIDAD_ID = 1
+;
+--------------------------------------------------------
+--  DDL for Index UQ_UNIVERSIDAD_NOMBRE
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "UQ_UNIVERSIDAD_NOMBRE" ON "UNIVERSIDADES" ("NOMBRE") 
+  ;
+--------------------------------------------------------
+--  DDL for Index UQ_UNIVERSIDAD_SIGLA
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "UQ_UNIVERSIDAD_SIGLA" ON "UNIVERSIDADES" ("SIGLA") 
+  ;
+--------------------------------------------------------
+--  DDL for Index UQ_USUARIOS_CORREO
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "UQ_USUARIOS_CORREO" ON "USUARIOS" ("CORREO") 
+  ;
+--------------------------------------------------------
+--  DDL for Index UQ_TESIS_TESISTA
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "UQ_TESIS_TESISTA" ON "TESIS" ("TESISTA_ID") 
+  ;
+--------------------------------------------------------
+--  DDL for Index IDX_REUNIONES_TESIS_FECHA
+--------------------------------------------------------
+
+  CREATE INDEX "IDX_REUNIONES_TESIS_FECHA" ON "REUNIONES" ("TESIS_ID", SYS_EXTRACT_UTC("FECHA_HORA") DESC) 
+  ;
+--------------------------------------------------------
+--  DDL for Index IDX_TESIS_ASESOR
+--------------------------------------------------------
+
+  CREATE INDEX "IDX_TESIS_ASESOR" ON "TESIS" ("ASESOR_ID") 
+  ;
+--------------------------------------------------------
+--  DDL for Index IDX_REFERENCIAS_TESIS
+--------------------------------------------------------
+
+  CREATE INDEX "IDX_REFERENCIAS_TESIS" ON "REFERENCIAS" ("TESIS_ID") 
+  ;
+--------------------------------------------------------
+--  DDL for Index IDX_REVISIONES_AVANCE
+--------------------------------------------------------
+
+  CREATE INDEX "IDX_REVISIONES_AVANCE" ON "REVISIONES" ("AVANCE_ID") 
+  ;
+--------------------------------------------------------
+--  DDL for Index IDX_AVANCES_TESIS_FECHA
+--------------------------------------------------------
+
+  CREATE INDEX "IDX_AVANCES_TESIS_FECHA" ON "AVANCES" ("TESIS_ID", SYS_EXTRACT_UTC("FECHA_ENTREGA") DESC) 
+  ;
+--------------------------------------------------------
+--  DDL for Procedure RESUMEN_DATOS
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE EDITIONABLE PROCEDURE "RESUMEN_DATOS" 
+IS
+    V_USUARIOS NUMBER;
+    V_TESIS NUMBER;
+    V_AVANCES NUMBER;
+    V_REVISIONES NUMBER;
+    V_REUNIONES NUMBER;
+    V_REFERENCIAS NUMBER;
+    V_UNIVERSIDADES NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO V_USUARIOS FROM USUARIOS;
+    SELECT COUNT(*) INTO V_TESIS FROM TESIS;
+    SELECT COUNT(*) INTO V_AVANCES FROM AVANCES;
+    SELECT COUNT(*) INTO V_REVISIONES FROM REVISIONES;
+    SELECT COUNT(*) INTO V_REUNIONES FROM REUNIONES;
+    SELECT COUNT(*) INTO V_REFERENCIAS FROM REFERENCIAS;
+    SELECT COUNT(*) INTO V_UNIVERSIDADES FROM UNIVERSIDADES;
+
+    DBMS_OUTPUT.PUT_LINE('=== TESISMASTER AI - ORACLE ===');
+    DBMS_OUTPUT.PUT_LINE('Universidades: ' || V_UNIVERSIDADES);
+    DBMS_OUTPUT.PUT_LINE('Usuarios: ' || V_USUARIOS);
+    DBMS_OUTPUT.PUT_LINE('Tesis: ' || V_TESIS);
+    DBMS_OUTPUT.PUT_LINE('Avances: ' || V_AVANCES);
+    DBMS_OUTPUT.PUT_LINE('Revisiones: ' || V_REVISIONES);
+    DBMS_OUTPUT.PUT_LINE('Reuniones: ' || V_REUNIONES);
+    DBMS_OUTPUT.PUT_LINE('Referencias: ' || V_REFERENCIAS);
+
+    DBMS_OUTPUT.PUT_LINE(
+        'TOTAL: ' ||
+        (V_UNIVERSIDADES + V_USUARIOS + V_TESIS +
+         V_AVANCES + V_REVISIONES + V_REUNIONES +
+         V_REFERENCIAS)
+    );
+END;
+
+/
+--------------------------------------------------------
+--  DDL for Function CONTAR_TESIS_ASESOR
+--------------------------------------------------------
+
+  CREATE OR REPLACE EDITIONABLE FUNCTION "CONTAR_TESIS_ASESOR" (
+    P_ASESOR_ID IN CHAR
+)
+RETURN NUMBER
+IS
+    V_TOTAL NUMBER;
+BEGIN
+    SELECT COUNT(*)
+    INTO V_TOTAL
+    FROM TESIS
+    WHERE ASESOR_ID = P_ASESOR_ID;
+
+    RETURN V_TOTAL;
+END;
+
+/
+--------------------------------------------------------
+--  Constraints for Table REUNIONES
+--------------------------------------------------------
+
+  ALTER TABLE "REUNIONES" MODIFY ("TESIS_ID" NOT NULL ENABLE);
+  ALTER TABLE "REUNIONES" MODIFY ("ASESOR_ID" NOT NULL ENABLE);
+  ALTER TABLE "REUNIONES" ADD CONSTRAINT "CK_REUNIONES_TEMAS_JSON" CHECK (TEMAS IS JSON) ENABLE;
+  ALTER TABLE "REUNIONES" ADD CONSTRAINT "CK_REUNIONES_ACUERDOS_JSON" CHECK (ACUERDOS IS JSON) ENABLE;
+  ALTER TABLE "REUNIONES" ADD PRIMARY KEY ("ID")
+  USING INDEX  ENABLE;
+--------------------------------------------------------
+--  Constraints for Table REFERENCIAS
+--------------------------------------------------------
+
+  ALTER TABLE "REFERENCIAS" MODIFY ("TESIS_ID" NOT NULL ENABLE);
+  ALTER TABLE "REFERENCIAS" ADD CONSTRAINT "CK_REFERENCIAS_AUTORES_JSON" CHECK (AUTORES IS JSON) ENABLE;
+  ALTER TABLE "REFERENCIAS" ADD CONSTRAINT "CK_REFERENCIAS_METADATOS_JSON" CHECK (METADATOS IS JSON) ENABLE;
+  ALTER TABLE "REFERENCIAS" ADD PRIMARY KEY ("ID")
+  USING INDEX  ENABLE;
+--------------------------------------------------------
+--  Constraints for Table USUARIOS
+--------------------------------------------------------
+
+  ALTER TABLE "USUARIOS" MODIFY ("NOMBRES" NOT NULL ENABLE);
+  ALTER TABLE "USUARIOS" MODIFY ("CORREO" NOT NULL ENABLE);
+  ALTER TABLE "USUARIOS" MODIFY ("ROL" NOT NULL ENABLE);
+  ALTER TABLE "USUARIOS" ADD CONSTRAINT "CK_USUARIOS_ROL" CHECK (ROL IN ('tesista', 'asesor', 'admin')) ENABLE;
+  ALTER TABLE "USUARIOS" ADD PRIMARY KEY ("ID")
+  USING INDEX  ENABLE;
+  ALTER TABLE "USUARIOS" ADD CONSTRAINT "UQ_USUARIOS_CORREO" UNIQUE ("CORREO")
+  USING INDEX  ENABLE;
+--------------------------------------------------------
+--  Constraints for Table TESIS
+--------------------------------------------------------
+
+  ALTER TABLE "TESIS" MODIFY ("TESISTA_ID" NOT NULL ENABLE);
+  ALTER TABLE "TESIS" MODIFY ("ASESOR_ID" NOT NULL ENABLE);
+  ALTER TABLE "TESIS" MODIFY ("TITULO" NOT NULL ENABLE);
+  ALTER TABLE "TESIS" ADD CONSTRAINT "CK_TESIS_ETAPAS_JSON" CHECK (ETAPAS IS JSON) ENABLE;
+  ALTER TABLE "TESIS" ADD PRIMARY KEY ("ID")
+  USING INDEX  ENABLE;
+  ALTER TABLE "TESIS" ADD CONSTRAINT "UQ_TESIS_TESISTA" UNIQUE ("TESISTA_ID")
+  USING INDEX  ENABLE;
+--------------------------------------------------------
+--  Constraints for Table UNIVERSIDADES
+--------------------------------------------------------
+
+  ALTER TABLE "UNIVERSIDADES" MODIFY ("NOMBRE" NOT NULL ENABLE);
+  ALTER TABLE "UNIVERSIDADES" MODIFY ("SIGLA" NOT NULL ENABLE);
+  ALTER TABLE "UNIVERSIDADES" MODIFY ("PAIS" NOT NULL ENABLE);
+  ALTER TABLE "UNIVERSIDADES" ADD PRIMARY KEY ("UNIVERSIDAD_ID")
+  USING INDEX  ENABLE;
+  ALTER TABLE "UNIVERSIDADES" ADD CONSTRAINT "UQ_UNIVERSIDAD_NOMBRE" UNIQUE ("NOMBRE")
+  USING INDEX  ENABLE;
+  ALTER TABLE "UNIVERSIDADES" ADD CONSTRAINT "UQ_UNIVERSIDAD_SIGLA" UNIQUE ("SIGLA")
+  USING INDEX  ENABLE;
+--------------------------------------------------------
+--  Constraints for Table AVANCES
+--------------------------------------------------------
+
+  ALTER TABLE "AVANCES" MODIFY ("TESIS_ID" NOT NULL ENABLE);
+  ALTER TABLE "AVANCES" ADD PRIMARY KEY ("ID")
+  USING INDEX  ENABLE;
+--------------------------------------------------------
+--  Constraints for Table REVISIONES
+--------------------------------------------------------
+
+  ALTER TABLE "REVISIONES" MODIFY ("AVANCE_ID" NOT NULL ENABLE);
+  ALTER TABLE "REVISIONES" MODIFY ("ASESOR_ID" NOT NULL ENABLE);
+  ALTER TABLE "REVISIONES" ADD PRIMARY KEY ("ID")
+  USING INDEX  ENABLE;
+--------------------------------------------------------
+--  Ref Constraints for Table AVANCES
+--------------------------------------------------------
+
+  ALTER TABLE "AVANCES" ADD CONSTRAINT "FK_AVANCES_TESIS" FOREIGN KEY ("TESIS_ID")
+	  REFERENCES "TESIS" ("ID") ENABLE;
+--------------------------------------------------------
+--  Ref Constraints for Table REFERENCIAS
+--------------------------------------------------------
+
+  ALTER TABLE "REFERENCIAS" ADD CONSTRAINT "FK_REFERENCIAS_TESIS" FOREIGN KEY ("TESIS_ID")
+	  REFERENCES "TESIS" ("ID") ENABLE;
+--------------------------------------------------------
+--  Ref Constraints for Table REUNIONES
+--------------------------------------------------------
+
+  ALTER TABLE "REUNIONES" ADD CONSTRAINT "FK_REUNIONES_TESIS" FOREIGN KEY ("TESIS_ID")
+	  REFERENCES "TESIS" ("ID") ENABLE;
+  ALTER TABLE "REUNIONES" ADD CONSTRAINT "FK_REUNIONES_ASESOR" FOREIGN KEY ("ASESOR_ID")
+	  REFERENCES "USUARIOS" ("ID") ENABLE;
+--------------------------------------------------------
+--  Ref Constraints for Table REVISIONES
+--------------------------------------------------------
+
+  ALTER TABLE "REVISIONES" ADD CONSTRAINT "FK_REVISIONES_AVANCE" FOREIGN KEY ("AVANCE_ID")
+	  REFERENCES "AVANCES" ("ID") ENABLE;
+  ALTER TABLE "REVISIONES" ADD CONSTRAINT "FK_REVISIONES_ASESOR" FOREIGN KEY ("ASESOR_ID")
+	  REFERENCES "USUARIOS" ("ID") ENABLE;
+--------------------------------------------------------
+--  Ref Constraints for Table TESIS
+--------------------------------------------------------
+
+  ALTER TABLE "TESIS" ADD CONSTRAINT "FK_TESIS_TESISTA" FOREIGN KEY ("TESISTA_ID")
+	  REFERENCES "USUARIOS" ("ID") ENABLE;
+  ALTER TABLE "TESIS" ADD CONSTRAINT "FK_TESIS_ASESOR" FOREIGN KEY ("ASESOR_ID")
+	  REFERENCES "USUARIOS" ("ID") ENABLE;
+--------------------------------------------------------
+--  Ref Constraints for Table USUARIOS
+--------------------------------------------------------
+
+  ALTER TABLE "USUARIOS" ADD CONSTRAINT "FK_USUARIOS_UNIVERSIDAD" FOREIGN KEY ("UNIVERSIDAD_ID")
+	  REFERENCES "UNIVERSIDADES" ("UNIVERSIDAD_ID") ENABLE;

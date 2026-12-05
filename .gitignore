@@ -1,0 +1,17 @@
+# Secretos y credenciales
+.env
+.env.*
+*.pem
+*.key
+credentials*
+secure-connect*.zip
+*token*.json
+# Temporales
+__pycache__/
+*.pyc
+backup_csv/
+.vscode/
+.DS_Store
+Thumbs.db
+
+**/02_Datos.cql

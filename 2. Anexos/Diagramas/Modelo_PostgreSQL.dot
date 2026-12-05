@@ -1,0 +1,5 @@
+digraph G { graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.65", labelloc="t", fontname="DejaVu Sans", fontsize=18]; node [shape=box, style="rounded,filled", fillcolor="#E9F1F8", color="#315C7C", fontname="DejaVu Sans", fontsize=11, margin="0.15,0.1"]; edge [color="#57738A", fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+label="PostgreSQL | modelo relacional"; un [label="UNIVERSIDADES\nPK id_universidad | UQ nombre"]; un -> u [label="nombre 1:N (opcional)"];u [label="USUARIOS\nPK id | rol | universidad"]; t [label="TESIS\nPK id | tesista_id | asesor_id"]; a [label="AVANCES\nPK id | tesis_id"]; r [label="REVISIONES\nPK id | avance_id | asesor_id"]; m [label="REUNIONES\nPK id | tesis_id | asesor_id"]; b [label="REFERENCIAS\nPK id | tesis_id"];
+u -> t [label="tesista 1:0..1"]; u -> t [label="asesor 1:N"]; t -> a [label="1:N"]; a -> r [label="1:N"]; t -> m [label="1:N"]; t -> b [label="1:N"]; u -> r [label="asesor"]; u -> m [label="asesor"];
+
+}

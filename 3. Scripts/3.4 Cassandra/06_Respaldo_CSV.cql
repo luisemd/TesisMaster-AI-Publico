@@ -1,0 +1,10 @@
+USE tesismaster_ai_demo;
+COPY usuarios_por_id (id, nombres, apellidos, correo, rol, universidad, fecha_registro, activo) TO 'backup_csv/usuarios_por_id.csv' WITH HEADER = true;
+COPY tesis_por_id (id, tesista_id, asesor_id, titulo, descripcion, linea_investigacion, nivel_academico, estado, etapa_actual, etapas_json, fecha_inicio, fecha_finalizacion) TO 'backup_csv/tesis_por_id.csv' WITH HEADER = true;
+COPY tesis_por_tesista (tesista_id, tesis_id, asesor_id, titulo, estado) TO 'backup_csv/tesis_por_tesista.csv' WITH HEADER = true;
+COPY tesis_por_asesor (asesor_id, tesis_id, tesista_id, titulo, estado) TO 'backup_csv/tesis_por_asesor.csv' WITH HEADER = true;
+COPY usuarios_por_universidad (universidad, id, nombres, apellidos, rol) TO 'backup_csv/usuarios_por_universidad.csv' WITH HEADER = true;
+COPY avances_por_tesis (tesis_id, fecha_entrega, id, etapa_id, numero_version, descripcion, archivo_url, estado) TO 'backup_csv/avances_por_tesis.csv' WITH HEADER = true;
+COPY revisiones_por_avance (avance_id, fecha_revision, id, asesor_id, observaciones, decision) TO 'backup_csv/revisiones_por_avance.csv' WITH HEADER = true;
+COPY reuniones_por_tesis (tesis_id, fecha_hora, id, asesor_id, modalidad, estado, temas_json, acuerdos_json) TO 'backup_csv/reuniones_por_tesis.csv' WITH HEADER = true;
+COPY referencias_por_tesis (tesis_id, id, tipo_fuente, autores_json, titulo, anio, publicacion, doi, url, metadatos_json, referencia_apa) TO 'backup_csv/referencias_por_tesis.csv' WITH HEADER = true;

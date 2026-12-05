@@ -1,0 +1,5 @@
+digraph G { graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.65", labelloc="t", fontname="DejaVu Sans", fontsize=18]; node [shape=box, style="rounded,filled", fillcolor="#E9F1F8", color="#315C7C", fontname="DejaVu Sans", fontsize=11, margin="0.15,0.1"]; edge [color="#57738A", fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+label="MongoDB | documentos y referencias lógicas"; u [label="usuarios\n_id, rol, universidad"]; t [label="tesis\n_id, tesistaId, asesorId\netapas[] → actividades[]"]; a [label="avances\n_id, tesisId, etapaId, numeroVersion"]; r [label="revisiones\n_id, avanceId, asesorId"]; m [label="reuniones\n_id, tesisId, asesorId\ntemas[], acuerdos[]"]; b [label="referencias\n_id, tesisId\nautores[], metadatos"];
+u -> t [label="tesistaId / asesorId"]; t -> a [label="tesisId"]; a -> r [label="avanceId"]; t -> m [label="tesisId"]; t -> b [label="tesisId"]; u -> r [label="asesorId"]; u -> m [label="asesorId"];
+
+}

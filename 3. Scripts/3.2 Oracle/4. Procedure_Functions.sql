@@ -1,0 +1,63 @@
+-- Procedimiento y funcion reales exportados. Ejecutar con F5.
+--  DDL for Procedure RESUMEN_DATOS
+--------------------------------------------------------
+set define off;
+
+  CREATE OR REPLACE EDITIONABLE PROCEDURE "RESUMEN_DATOS" 
+IS
+    V_USUARIOS NUMBER;
+    V_TESIS NUMBER;
+    V_AVANCES NUMBER;
+    V_REVISIONES NUMBER;
+    V_REUNIONES NUMBER;
+    V_REFERENCIAS NUMBER;
+    V_UNIVERSIDADES NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO V_USUARIOS FROM USUARIOS;
+    SELECT COUNT(*) INTO V_TESIS FROM TESIS;
+    SELECT COUNT(*) INTO V_AVANCES FROM AVANCES;
+    SELECT COUNT(*) INTO V_REVISIONES FROM REVISIONES;
+    SELECT COUNT(*) INTO V_REUNIONES FROM REUNIONES;
+    SELECT COUNT(*) INTO V_REFERENCIAS FROM REFERENCIAS;
+    SELECT COUNT(*) INTO V_UNIVERSIDADES FROM UNIVERSIDADES;
+
+    DBMS_OUTPUT.PUT_LINE('=== TESISMASTER AI - ORACLE ===');
+    DBMS_OUTPUT.PUT_LINE('Universidades: ' || V_UNIVERSIDADES);
+    DBMS_OUTPUT.PUT_LINE('Usuarios: ' || V_USUARIOS);
+    DBMS_OUTPUT.PUT_LINE('Tesis: ' || V_TESIS);
+    DBMS_OUTPUT.PUT_LINE('Avances: ' || V_AVANCES);
+    DBMS_OUTPUT.PUT_LINE('Revisiones: ' || V_REVISIONES);
+    DBMS_OUTPUT.PUT_LINE('Reuniones: ' || V_REUNIONES);
+    DBMS_OUTPUT.PUT_LINE('Referencias: ' || V_REFERENCIAS);
+
+    DBMS_OUTPUT.PUT_LINE(
+        'TOTAL: ' ||
+        (V_UNIVERSIDADES + V_USUARIOS + V_TESIS +
+         V_AVANCES + V_REVISIONES + V_REUNIONES +
+         V_REFERENCIAS)
+    );
+END;
+
+/
+--------------------------------------------------------
+
+--  DDL for Function CONTAR_TESIS_ASESOR
+--------------------------------------------------------
+
+  CREATE OR REPLACE EDITIONABLE FUNCTION "CONTAR_TESIS_ASESOR" (
+    P_ASESOR_ID IN CHAR
+)
+RETURN NUMBER
+IS
+    V_TOTAL NUMBER;
+BEGIN
+    SELECT COUNT(*)
+    INTO V_TOTAL
+    FROM TESIS
+    WHERE ASESOR_ID = P_ASESOR_ID;
+
+    RETURN V_TOTAL;
+END;
+
+/
+--------------------------------------------------------

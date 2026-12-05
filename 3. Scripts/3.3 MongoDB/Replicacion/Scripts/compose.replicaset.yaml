@@ -1,0 +1,17 @@
+# Replica set de 3 nodos (1 primario + 2 secundarios) para demostrar replicación asincrónica.
+# Levantar:  docker compose -f compose.replicaset.yaml up -d
+services:
+  mongo1: &nodo
+    image: mongo:8
+    container_name: tm_mongo1
+    command: ["mongod", "--replSet", "rsTesis", "--bind_ip_all"]
+    volumes: ["m1:/data/db", "./:/scripts:ro"]
+  mongo2:
+    <<: *nodo
+    container_name: tm_mongo2
+    volumes: ["m2:/data/db"]
+  mongo3:
+    <<: *nodo
+    container_name: tm_mongo3
+    volumes: ["m3:/data/db"]
+volumes: { m1: {}, m2: {}, m3: {} }

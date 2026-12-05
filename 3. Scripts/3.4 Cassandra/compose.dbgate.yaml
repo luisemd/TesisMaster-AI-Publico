@@ -1,0 +1,16 @@
+services:
+  dbgate:
+    image: dbgate/dbgate
+    depends_on:
+      nodo1:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      CONNECTIONS: tesis
+      LABEL_tesis: TesisMaster Cassandra
+      ENGINE_tesis: cassandra@dbgate-plugin-cassandra
+      SERVER_tesis: nodo1
+      PORT_tesis: "9042"
+      LOCAL_DATA_CENTER_tesis: datacenter1
+      DATABASE_tesis: tesismaster_ai_demo

@@ -1,0 +1,12 @@
+digraph G { graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.65", labelloc="t", fontname="DejaVu Sans", fontsize=18]; node [shape=box, style="rounded,filled", fillcolor="#E9F1F8", color="#315C7C", fontname="DejaVu Sans", fontsize=11, margin="0.15,0.1"]; edge [color="#57738A", fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+label="Cassandra | proyecciones por patrón de consulta"; source [label="Datos de origen MongoDB\nIDs ObjectId como texto",fillcolor="#F0F4F6"];n0 [label="usuarios_por_id\nid text PRIMARY KEY"]; source -> n0;
+n1 [label="tesis_por_id\nid text PRIMARY KEY"]; source -> n1;
+n2 [label="tesis_por_tesista\nPRIMARY KEY ((tesista_id), tesis_id)"]; source -> n2;
+n3 [label="tesis_por_asesor\nPRIMARY KEY ((asesor_id), tesis_id)"]; source -> n3;
+n4 [label="usuarios_por_universidad\nPRIMARY KEY ((universidad), id)"]; source -> n4;
+n5 [label="avances_por_tesis\nPRIMARY KEY ((tesis_id), fecha_entrega, id)"]; source -> n5;
+n6 [label="revisiones_por_avance\nPRIMARY KEY ((avance_id), fecha_revision, id)"]; source -> n6;
+n7 [label="reuniones_por_tesis\nPRIMARY KEY ((tesis_id), fecha_hora, id)"]; source -> n7;
+n8 [label="referencias_por_tesis\nPRIMARY KEY ((tesis_id), id)"]; source -> n8;
+
+}

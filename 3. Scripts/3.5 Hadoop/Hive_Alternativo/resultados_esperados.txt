@@ -1,0 +1,85 @@
+RESULTADOS ESPERADOS (referencia para comparar con la salida de Hive)
+Calculados ejecutando las mismas vistas y consultas sobre estos CSV; Hive no estaba disponible en el entorno de preparación.
+
+### 03_validar_conteos.hql
+    tabla    | hadoop | postgresql | oracle | mongodb | cassandra | estado 
+-------------+--------+------------+--------+---------+-----------+--------
+ avances     |    860 |        860 |    860 |     860 |       860 | OK
+ referencias |   1500 |       1500 |   1500 |    1500 |      1500 | OK
+ reuniones   |    600 |        600 |    600 |     600 |       600 | OK
+ revisiones  |    800 |        800 |    800 |     800 |       800 | OK
+ tesis       |    500 |        500 |    500 |     500 |       500 | OK
+ usuarios    |    571 |        571 |    571 |     571 |       571 | OK
+(6 rows)
+
+ total_hadoop 
+--------------
+         4831
+(1 row)
+
+### 04_consultas_analiticas.hql (C1 a C7 en orden)
+ sigla |              nombre              | tesis 
+-------+----------------------------------+-------
+ UC    | Universidad Continental          |   100
+ UCSUR | Universidad Cientifica del Sur   |   100
+ UCV   | Universidad Cesar Vallejo        |   100
+ UPN   | Universidad Privada del Norte    |   100
+ UTP   | Universidad Tecnologica del Peru |   100
+(5 rows)
+
+ sigla | avances | aprobados | observados | pendientes | pct_aprobado 
+-------+---------+-----------+------------+------------+--------------
+ UC    |     172 |        88 |         72 |         12 |        51.16
+ UCSUR |     172 |        88 |         72 |         12 |        51.16
+ UCV   |     172 |        88 |         72 |         12 |        51.16
+ UPN   |     172 |        88 |         72 |         12 |        51.16
+ UTP   |     172 |        88 |         72 |         12 |        51.16
+(5 rows)
+
+        asesor_id         |     nombres     |     apellidos     | revisiones | aprobadas | tasa_aprobacion 
+--------------------------+-----------------+-------------------+------------+-----------+-----------------
+ 6af9264928c39fbccc2f2d94 | Ricardo Alberto | Mendoza Rojas     |         14 |         6 |           42.86
+ 6af9264928c39fbccc2f2da2 | Hector Manuel   | Mendoza Aguilar   |         14 |         6 |           42.86
+ 6af9275328c39fbccc2f708b | Carlos Eduardo  | Mendoza Ramirez   |         14 |         6 |           42.86
+ 6af9275328c39fbccc2f7099 | Ana Lucia       | Fernandez Chavez  |         14 |         6 |           42.86
+ 6af9275328c39fbccc2f70a7 | Silvia Beatriz  | Fernandez Vargas  |         14 |         6 |           42.86
+ 6af9264928c39fbccc2f2d95 | Patricia Elena  | Mendoza Vargas    |         12 |         8 |           66.67
+ 6af9264928c39fbccc2f2da3 | Paola Andrea    | Mendoza Mendoza   |         12 |         8 |           66.67
+ 6af9275328c39fbccc2f708c | Lorena Mercedes | Mendoza Sanchez   |         12 |         8 |           66.67
+ 6af9275328c39fbccc2f709a | Miguel Angel    | Fernandez Ramirez |         12 |         8 |           66.67
+ 6af9275328c39fbccc2f70a8 | Marco Antonio   | Fernandez Quispe  |         12 |         8 |           66.67
+(10 rows)
+
+ anio | referencias | tesis_distintas 
+------+-------------+-----------------
+ 2022 |         499 |             499
+ 2023 |         500 |             500
+ 2024 |         501 |             500
+(3 rows)
+
+ numero_version | avances | aprobados | observados | pendientes 
+----------------+---------+-----------+------------+------------
+              1 |     500 |       200 |        300 |          0
+              2 |     300 |       240 |         60 |          0
+              3 |      60 |         0 |          0 |         60
+(3 rows)
+
+ avances_sin_revision 
+----------------------
+                   60
+(1 row)
+
+ sigla | modalidad  | reuniones 
+-------+------------+-----------
+ UC    | presencial |        30
+ UC    | virtual    |        70
+ UCSUR | presencial |        51
+ UCSUR | virtual    |        49
+ UCV   | presencial |        39
+ UCV   | virtual    |        61
+ UPN   | presencial |        70
+ UPN   | virtual    |        30
+ UTP   | presencial |        30
+ UTP   | virtual    |       170
+(10 rows)
+

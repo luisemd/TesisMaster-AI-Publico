@@ -1,0 +1,6 @@
+\set ON_ERROR_STOP on
+\ir '1. Base_datos.sql'
+\ir '2. Tablas.sql'
+\ir '3. Indices.sql'
+\ir '6. Data.sql'
+\ir '4. Procedure_Functions.sql'

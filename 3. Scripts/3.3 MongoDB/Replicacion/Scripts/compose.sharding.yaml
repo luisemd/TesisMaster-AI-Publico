@@ -1,0 +1,22 @@
+# Clúster fragmentado mínimo: 1 config server, 2 shards (cada uno replica set de 1 nodo) y 1 mongos.
+# Levantar:  docker compose -f compose.sharding.yaml up -d      Luego: bash 02_sharding.sh
+services:
+  cfg1:
+    image: mongo:8
+    container_name: tm_cfg1
+    command: ["mongod", "--configsvr", "--replSet", "cfgRS", "--port", "27019", "--bind_ip_all"]
+  shardA1:
+    image: mongo:8
+    container_name: tm_shardA1
+    command: ["mongod", "--shardsvr", "--replSet", "shardARS", "--port", "27018", "--bind_ip_all"]
+  shardB1:
+    image: mongo:8
+    container_name: tm_shardB1
+    command: ["mongod", "--shardsvr", "--replSet", "shardBRS", "--port", "27018", "--bind_ip_all"]
+  mongos:
+    image: mongo:8
+    container_name: tm_mongos
+    depends_on: [cfg1, shardA1, shardB1]
+    restart: on-failure
+    command: ["mongos", "--configdb", "cfgRS/cfg1:27019", "--bind_ip_all", "--port", "27017"]
+    ports: ["27017:27017"]

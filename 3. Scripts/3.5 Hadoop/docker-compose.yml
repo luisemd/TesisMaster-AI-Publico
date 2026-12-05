@@ -1,0 +1,55 @@
+name: tesismaster_hadoop
+
+x-hadoop: &hadoop
+  image: apache/hadoop:3
+  env_file:
+    - ./config
+
+services:
+  namenode:
+    <<: *hadoop
+    volumes:
+      - namenode_data:/data
+    container_name: namenode
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports:
+      - "9870:9870"
+    environment:
+      ENSURE_NAMENODE_DIR: "/data/name"
+
+  datanode1:
+    <<: *hadoop
+    volumes:
+      - datanode1_data:/data
+    container_name: datanode1
+    hostname: datanode1
+    command: ["hdfs", "datanode"]
+
+  datanode2:
+    <<: *hadoop
+    volumes:
+      - datanode2_data:/data
+    container_name: datanode2
+    hostname: datanode2
+    command: ["hdfs", "datanode"]
+
+  resourcemanager:
+    <<: *hadoop
+    container_name: resourcemanager
+    hostname: resourcemanager
+    command: ["yarn", "resourcemanager"]
+    ports:
+      - "8088:8088"
+
+  nodemanager:
+    <<: *hadoop
+    container_name: nodemanager
+    hostname: nodemanager
+    command: ["yarn", "nodemanager"]
+
+volumes:
+  namenode_data:
+  datanode1_data:
+  datanode2_data:
+
